@@ -2,6 +2,8 @@
 
 One window for your dev projects on Windows. Add your project folders, then start and stop their servers with buttons, watch their terminals, and open Claude, Grok or another AI CLI in the right folder.
 
+> I built this for my own daily work, and it works the way I like. Similar tools exist; if this one suits you too, enjoy it.
+
 ![A project's buttons, grouped into detected commands, custom commands, AI terminals and prompts](docs/screenshots/buttons.png)
 
 ## What it does
