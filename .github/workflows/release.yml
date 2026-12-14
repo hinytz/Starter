@@ -1,0 +1,27 @@
+# Pushing a tag such as v0.3.0 builds the installer and attaches it to a draft release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx install-electron
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run dist -- --publish never
+      - run: gh release create "$env:GITHUB_REF_NAME" (Get-Item release/*.exe) --draft --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

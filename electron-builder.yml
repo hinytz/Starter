@@ -1,0 +1,26 @@
+appId: dev.starter.app
+productName: Starter
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - LICENSE
+  - '!node_modules/node-pty/{build,deps,src,scripts,third_party,typings}/**'
+  - '!node_modules/node-pty/prebuilds/{darwin-*,win32-arm64}/**'
+  - '!node_modules/node-pty/**/*.{pdb,map,ts}'
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+asarUnpack:
+  - node_modules/node-pty/**
+# node-pty ships prebuilt N-API binaries, so no compiler toolchain is needed.
+npmRebuild: false
+electronDist: node_modules/electron/dist
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
